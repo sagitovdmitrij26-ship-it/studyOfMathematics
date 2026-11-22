@@ -26,7 +26,7 @@ function Header({ onForm, onSignUp }) {
               <li><Link to="/">Главная</Link></li>
               <li><Link to="/CourseEducational">Курс</Link></li>
               <li><Link to="/CatalogTopics">Темы</Link></li>              
-              <li>Отзывы</li>
+              <li><Link to="/ReviewsSection">Отзывы</Link></li>
               <li>Цены</li>
             </ul>
           </nav>

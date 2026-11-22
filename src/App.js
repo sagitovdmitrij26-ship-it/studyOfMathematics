@@ -34,7 +34,8 @@ import reviews from "./review.json";
 import CatalogTopics from "./trainingModuleTopics/catalogTopics/CatalogTopics";
 /* импорт компонента с описанием курса */
 import CourseEducational from "./courseEducational/CourseEducational";
-
+/* Импортируем компонент FeedbackForm форма для добавления отзыва */
+import FeedbackForm from "./homePage/reviewsSection/FeedbackForm";
 import "./App.css";
 
 
@@ -149,7 +150,16 @@ function App() {
           }
         />
         {/* ===================================================================================================================================== */}
-
+        {/* ===================================отрисовка компонента с отзывами учеников и их родителей======================================================================= */}
+        <Route
+          path="/ReviewsSection"
+          element={
+            <>
+              < ReviewsSection reviews={reviews.reviews} />
+            </>
+          }
+        />
+        {/* ===================================================================================================================================== */}
       </Routes>
       <Footer />
     </div>

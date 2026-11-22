@@ -32,3 +32,17 @@
     display: flex;
     height: auto;    
 }
+
+.reviewsButton{
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 230px;
+    height: 54px;
+    font-size: 20px;
+    border-radius: 20px;
+    background-color: #0f01d4;
+    color: #fff;
+    cursor: pointer;
+    margin: 30px auto;
+}
