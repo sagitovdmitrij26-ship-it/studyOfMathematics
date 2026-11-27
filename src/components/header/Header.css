@@ -1,12 +1,12 @@
 .header {
-  height: 84px;
+  min-height: 84px;
   display: flex;
   align-items: center;
+  padding: 12px 0;
 }
 
 .header .wrap {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   width: 100%;
 }
@@ -14,10 +14,46 @@
 .header .wrapper{ /* блок внутри wrap  */
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
 }
 
+.HeaderBlocks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+.greetings {
+  display: flex;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.greetings h3 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #031885;
+}
+
+.greetings span {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a6183;
+}
+
+.greetings strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #131a3d;
+}
 
 .image {
   display: flex;
@@ -30,6 +66,7 @@
   height: 50px;
   border-radius: 30%;
   background-color: #0f01d4;
+  cursor: pointer;
 }
 
 .image h3 {
@@ -39,19 +76,23 @@
 
 .header nav ul {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: 24px;
   margin: 0;
   padding: 0;
 }
 
 .header nav li {
   list-style: none;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 .action {
   display: flex;
+  align-items: center;
+  flex-shrink: 0;
   gap: 12px;
 }
 
@@ -72,3 +113,4 @@
   font-size: 16px;
   font-weight: 600;
 }
+

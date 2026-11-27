@@ -1,6 +1,10 @@
+
 import "./Hero.css";
+import { useNavigate } from "react-router-dom";
+
 
 function Hero({ onStart, badgeText }) {
+  const navigate = useNavigate();
   return (
     <div className="wrap">
       {" "}
@@ -27,28 +31,25 @@ function Hero({ onStart, badgeText }) {
           {/* Кнопки для начала тренажерa и просмотра программы */}
           <div className="heroCta">
             {/* левая кнопка для начала тренажерa */}
-            <button className="btnStart" onClick={onStart}>
-              Начать бесплатно <img src="/image/arrow-right.png" alt="Sigma" />
+            <button className="btnStart" onClick={() => navigate("/Assessment_of_knowledge")}>
+              Диагностировать знания бесплатно <img src="/image/arrow-right.png" alt="Sigma" />
             </button>
-            {/* правая кнопка для просмотра программы */}
-            <button className="btnProgram">
-              {" "}
-              <img src="/image/play.svg" alt="Sigma" /> Смотреть программу
-            </button>
+
           </div>
         </div>
         {/* Контейнер для правой части контента (образец рабочей части) */}
         <div className="heroVisual">
-          {/* Верхняя часть блока */}
-          <div className="prewiewTop">
-            <div className="topicChip">Алгебра: 8 класс</div>
-            <p>Задача 4 из 10</p>
-          </div>
-          <p>
-            Решите уравнение: x<sup>2</sup> - 5x + 6 = 0
-          </p>
-          <div className="formulaBlock">
-            D = b <sup>2</sup> - 4ac = 25 - 24 = 1
+          <div className="subjectsBlock">
+            <img
+              className="subjectsImage"
+              src="/image/subjects-arithmetic-algebra-geometry.jpg"
+              alt=""
+            />
+            <div className="subjectsNames">
+              <span>Арифметика</span>
+              <span>Алгебра</span>
+              <span>Геометрия</span>
+            </div>
           </div>
         </div>
       </div>

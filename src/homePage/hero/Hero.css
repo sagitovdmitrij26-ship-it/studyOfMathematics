@@ -44,21 +44,16 @@
   text-align: left;
 }
 
-/* Стили кнопок внутри Hero  */
-.heroCta {
-  display: flex;
-  gap: 20px;
-}
 /* стили левой кнопки внутри Hero  */
 .btnStart {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 230px;
+  gap: 8px;  
   height: 54px;
-  font-size: 16px;
+  font-size: 18px;
   border-radius: 20px;
+  font-weight: 600;
   background-color: #0f01d4;
   color: #fff;
   cursor: pointer;
@@ -85,31 +80,52 @@
 
 /* Стили левого блока внутри Hero  */
 .heroVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 600px;
   height: 524px;
   background-color: #ffffff;
   box-shadow: 0px 24px 48px rgba(19, 26, 61, 0.1216);
   border-radius: 20px;
+  overflow: hidden;
 }
-/* Стили верхней части левого блока внутри Hero  */
-.topicChip {
-  border: 1px solid #b3b1b1;
-  border-radius: 20px;
-  padding: 8px 16px;
-  background-color: #e9e8fa;
-}
-.prewiewTop {
+.subjectsBlock {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  margin: 22px 22px 22px;  
+  width: 520px;
 }
-.heroVisual p{
-    font-size: 20px;
-    font-weight: bold;
+.subjectsImage {
+  width: 520px;
+  height: 240px;
+  object-fit: cover;
+  object-position: center;
 }
-.formulaBlock{
-    font-size: 16px;
-    font-weight: 600;
-    color: #2A38B8
+.subjectsNames {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+  margin-top: 6px;
+}
+.subjectsNames span {
+  justify-self: center;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.subjectsNames span:nth-child(1) {
+  color: #5b46b0;
+  background-color: #efe8fb;
+}
+.subjectsNames span:nth-child(2) {
+  color: #2434b0;
+  background-color: #e7ecff;
+}
+.subjectsNames span:nth-child(3) {
+  color: #1d6aa8;
+  background-color: #e5f3ff;
 }

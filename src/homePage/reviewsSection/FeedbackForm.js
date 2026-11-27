@@ -12,24 +12,23 @@ function FeedbackForm() {
     const [error, setError] = useState(""); /* состояние для ошибки. Изначально ошибка не возникла*/
     const [sent, setSent] = useState(false); /* состояние для того, чтобы проверить, отправлен ли отзыв или нет. Изначально отзыв не отправлен*/
 
-    useEffect(() => { /* напишем эффект для загрузки данных из supabase. Данные - это имя, класс и аватар ученика*/
-        if (!supabase) { /* проверка, сществует ли supabase. Это условие для подстраховки, если supabase не работает */
-            setLoading(false); /* загрузка false (не выполнена), если supabase не существует */
-            return;
-        }
+    useEffect(() => {        
 
-        let ignore = false; /* переменная для игнорирования эффекта, если компонент unmount */
+        let ignore = false; /* переменная для игнорирования эффекта, если компонент unmount (выключение компонента) - т.е. 
+        компонент не рисуется на странице*/
 
         const loadUser = async () => { /* создадим функцию для загрузки данных из supabase (имя, аватар, класс). 
             async - асинхронная функция, т.к. мы работаем с базой данных */
-            const { data: userData } = await supabase.auth.getUser();
-            const currentUser = userData.user;
-            if (ignore) {
-                return;
-            }
-            setUser(currentUser);
+            const { data: { user } } = await supabase.auth.getUser();
+            /* на строке 25 в объекте data есть объект user,  который содержит данные о текущем пользователе.
+            получаем эти данные await из supabase -> раздел аутентификации -> getUser() - встроенный метод в supabase,
+            вся документация по методам supabase - https://supabase.com/docs/reference/javascript/auth-getuser */
 
-            if (!currentUser) {
+            /* =================================================================================================== */
+                    
+            setUser(user); // изменим состояние, что вошел ученик с данными из объекта user из supabase
+
+            if (!user) {
                 setLoading(false);
                 return;
             }
@@ -37,7 +36,7 @@ function FeedbackForm() {
             const { data: review, error: reviewError } = await supabase
                 .from("reviews")
                 .select("id")
-                .eq("user_id", currentUser.id)
+                .eq("user_id", user.id)
                 .maybeSingle();
 
             if (ignore) {
@@ -108,16 +107,7 @@ function FeedbackForm() {
                 <p>Проверяем аккаунт…</p>
             </form>
         );
-    }
-
-    if (!supabase) {
-        return (
-            <form className="feedbackForm">
-                <h2>Оставить отзыв</h2>
-                <p>Нет ключей Supabase. Добавьте .env.local и перезапустите npm start.</p>
-            </form>
-        );
-    }
+    }  
 
     if (!user) {
         return (

@@ -36,6 +36,10 @@ import CatalogTopics from "./trainingModuleTopics/catalogTopics/CatalogTopics";
 import CourseEducational from "./courseEducational/CourseEducational";
 /* Импортируем компонент FeedbackForm форма для добавления отзыва */
 import FeedbackForm from "./homePage/reviewsSection/FeedbackForm";
+/* импортируем компонент с диагностикой знаний */
+import Assessment_of_knowledge from "./assessment_of_knowledge/Assessment_of_knowledge";
+/* импортируем компонент с диагностикой знаний */
+import Diagnostic_test from "./diagnostic_test/diagnostic_test";
 import "./App.css";
 
 
@@ -44,7 +48,7 @@ function App() {
   const hideTimerRef = useRef(null);
   const [isRegistrationFormOpen, setIsRegistrationFormOpen] = useState(false);
   const [isLoginFormOpen, setIsLoginFormOpen] = useState(false); // состояние для формы входа зарегестрированного пользователя
-
+  const [isAssessment_of_knowledge, setIsAssessment_of_knowledge] = useState(false);
   /* Показывает уведомление по индексу из массива notificationVariants */
   const showNotification = (index) => {
     setActiveNotification(notificationVariants[index]);
@@ -67,12 +71,15 @@ function App() {
 
   return (
     <div className="App">
-      {/* При клике на "Войти" показываем уведомление о необходимости регистрации */}
-      {/* ===================================отрисовка компонента шгапки======================================================================= */}
+      {/* ===================================отрисовка компонента шгапки======================================================================= 
+      В тег шапки переданы функции для формы регистрации, входа, и перехода на главную страницу*/}
       <Header
         onForm={() => setIsLoginFormOpen(true)}
         onSignUp={() => setIsRegistrationFormOpen(true)}
+        onHome={() => setIsAssessment_of_knowledge(false)}
       />
+      {/* ===================================================================================================================================== 
+      отрисовка компонента формы регистрации и входа. Записаны функции для закрытия формы регистрации и входа*/}
       <RegistrationForm
         isRegistrationFormOpen={isRegistrationFormOpen}
         onClose={() => setIsRegistrationFormOpen(false)}
@@ -87,16 +94,22 @@ function App() {
         <Route
           path="/"
           element={
-            <>
-              {/* При клике на «Начать бесплатно» показываем первое уведомление (success) */}
-              <Hero onStart={() => showNotification(2)} badgeText="Онлайн-тренажёр для 5-9 классов" />
-              {activeNotification && <Notification variant={activeNotification} />}
-              <TopicsSection topics={topics.topics} />  {/* Блок с темами подключаем */}
-              <Advantages advantages={topics.advantages} /> {/*Подключаем блок с преимуществами  */}
-              <LeaningPath paths={topics.paths} /> {/* Подключаем блок с путем обучения */}
-              <ReviewsSection reviews={reviews.reviews} />
-              <CtaSection />
-            </>
+            isAssessment_of_knowledge ? (
+              <Assessment_of_knowledge />
+            ) : (
+              <>
+                {activeNotification && <Notification variant={activeNotification} />}
+                <Hero
+                  badgeText="Онлайн-тренажёр для 5-9 классов"
+                  onStart={() => setIsAssessment_of_knowledge(true)}
+                />
+                <TopicsSection topics={topics.topics} />  {/* Блок с темами подключаем */}
+                <Advantages advantages={topics.advantages} /> {/*Подключаем блок с преимуществами  */}
+                <LeaningPath paths={topics.paths} /> {/* Подключаем блок с путем обучения */}
+                <ReviewsSection reviews={reviews.reviews} />
+                <CtaSection />
+              </>
+            )
           }
         />
         {/* ===================================отрисовка компонента описания курса======================================================================= */}
@@ -109,6 +122,22 @@ function App() {
           }
         />
         {/* ===================================отрисовка компонента каталога тем======================================================================= */}
+        <Route
+          path="/diagnostic"
+          element={
+            <>
+              {<Diagnostic_test />}
+            </>
+          }
+        />
+        <Route
+          path="/Assessment_of_knowledge"
+          element={
+            <>
+              <Assessment_of_knowledge />
+            </>
+          }
+        />
         <Route
           path="/catalogTopics"
           element={

@@ -44,7 +44,7 @@ function useTasks(subject) {
             }
 
             /* order в конце цепочки: сортировка уже отфильтрованного набора по id */
-            const { data, error } = await query.order("id").limit(5);
+            const { data, error } = await query.order("id").limit(10);
 
             /* error будет, если нет таблицы, нет колонки или RLS не даёт SELECT */
             /* return — не вызываем setTasks, чтобы не затереть состояние битым ответом */
@@ -59,7 +59,7 @@ function useTasks(subject) {
             setTasks(data ?? []);
         };
 
-        /* Объявить fetchTasks мало: React сам её не запустит. Вызов отправляет запрос */
+        /* Вызовим функцию поиска задач */
         fetchTasks();
         /* Второй аргумент useEffect — зависимости. Раньше был []: загрузить один раз при входе на страницу */
         /* Теперь в массиве selectedClass и selectedLevel: если в ссылке сменились класс или уровень, эффект запустится снова */
